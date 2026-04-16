@@ -9,293 +9,255 @@ import { SeedService } from '../../services/seed.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <div class="login-wrapper">
-      <div class="login-bg-decoration">
-        <div class="bg-circle bg-circle-1"></div>
-        <div class="bg-circle bg-circle-2"></div>
-        <div class="bg-circle bg-circle-3"></div>
-      </div>
+    <div class="login-page">
+      <!-- Grid Texture Overlay -->
+      <div class="grid-deco"></div>
+
+      <!-- Technical decorations -->
+      <div class="deco-tl"></div>
+      <div class="deco-br"></div>
+      <div class="deco-label-top">FERRETERÍA MOLINA // SISTEMA DE GESTIÓN V4.1</div>
+      <div class="deco-label-bottom">COORD: -12.0464° S, -77.0428° W // SYSTEM_NODE: FM-LIMA-01</div>
 
       <div class="login-card">
-        <div class="login-header">
-          <div class="login-logo">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            </svg>
+        <!-- Card border accent -->
+        <div class="card-accent-top"></div>
+
+        <div class="card-header">
+          <div class="logo-container">
+            <span class="material-symbols-outlined logo-icon">precision_manufacturing</span>
           </div>
-          <h1>Ferretería Molina</h1>
-          <p>Sistema de Gestión Integral</p>
+          <h1 class="card-title">SEC-01 // AUTH</h1>
+          <p class="card-subtitle">OPERATOR AUTHENTICATION TERMINAL</p>
         </div>
 
-        <form (ngSubmit)="onLogin()" class="login-form">
+        <form (ngSubmit)="iniciarSesion()" class="card-form">
           <div class="form-group">
-            <label for="correo">Correo electrónico</label>
-            <div class="input-wrapper">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <input id="correo" type="email" [(ngModel)]="correo" name="correo" placeholder="tu@correo.com" required autocomplete="email" />
+            <label class="form-label">OPERATOR EMAIL</label>
+            <div class="input-wrap">
+              <span class="material-symbols-outlined input-icon">mail</span>
+              <input type="email" [(ngModel)]="correo" name="correo"
+                     placeholder="operator&#64;ferreteria.com" required />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="contrasena">Contraseña</label>
-            <div class="input-wrapper">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <input id="contrasena" [type]="showPassword() ? 'text' : 'password'" [(ngModel)]="contrasena" name="contrasena" placeholder="••••••••" required autocomplete="current-password" />
-              <button type="button" class="toggle-password" (click)="showPassword.set(!showPassword())">
-                @if (showPassword()) {
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-                } @else {
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                }
+            <label class="form-label">ACCESS KEY</label>
+            <div class="input-wrap">
+              <span class="material-symbols-outlined input-icon">lock</span>
+              <input [type]="showPass() ? 'text' : 'password'"
+                     [(ngModel)]="contrasena" name="contrasena"
+                     placeholder="••••••••" required />
+              <button type="button" class="toggle-pass" (click)="showPass.set(!showPass())">
+                <span class="material-symbols-outlined">{{ showPass() ? 'visibility_off' : 'visibility' }}</span>
               </button>
             </div>
           </div>
 
           @if (error()) {
-            <div class="error-message">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div class="error-msg">
+              <span class="material-symbols-outlined">error</span>
               {{ error() }}
             </div>
           }
 
-          <button type="submit" class="login-btn" [disabled]="loading()">
-            @if (loading()) {
-              <span class="spinner"></span>
-              Ingresando...
-            } @else {
-              Iniciar Sesión
-            }
+          <button type="submit" class="btn-submit">
+            <span class="material-symbols-outlined">login</span>
+            INICIAR SESIÓN
+            <div class="btn-shine"></div>
           </button>
         </form>
 
-        <div class="login-footer">
-          <p>Credenciales de prueba:</p>
-          <div class="credentials">
-            <span><strong>Admin:</strong> admin&#64;ferreteria.com / admin</span>
-            <span><strong>Empleado:</strong> empleado&#64;ferreteria.com / emp123</span>
+        <div class="card-footer">
+          <p class="cred-label">Credenciales de prueba:</p>
+          <div class="cred-row">
+            <span class="cred-tag">ADMIN</span>
+            <span class="cred-value">admin&#64;ferreteria.com / admin</span>
+          </div>
+          <div class="cred-row">
+            <span class="cred-tag emp">EMPLEADO</span>
+            <span class="cred-value">empleado&#64;ferreteria.com / emp123</span>
           </div>
         </div>
       </div>
     </div>
   `,
   styles: [`
-    .login-wrapper {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f172a;
-      position: relative;
-      overflow: hidden;
-      padding: 1rem;
+    .login-page {
+      min-height: 100vh; display: flex;
+      align-items: center; justify-content: center;
+      background: #111316; position: relative;
+      overflow: hidden; padding: 1rem;
     }
-    .login-bg-decoration {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+    .grid-deco {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(90, 65, 54, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 65, 54, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
-    .bg-circle {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.15;
+    .deco-tl {
+      position: fixed; top: 2rem; left: 2rem;
+      width: 24px; height: 24px;
+      border-top: 2px solid rgba(255, 107, 0, 0.4);
+      border-left: 2px solid rgba(255, 107, 0, 0.4);
     }
-    .bg-circle-1 {
-      width: 400px;
-      height: 400px;
-      background: #f59e0b;
-      top: -100px;
-      right: -100px;
-      animation: float 8s ease-in-out infinite;
+    .deco-br {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 24px; height: 24px;
+      border-bottom: 2px solid rgba(255, 107, 0, 0.4);
+      border-right: 2px solid rgba(255, 107, 0, 0.4);
     }
-    .bg-circle-2 {
-      width: 300px;
-      height: 300px;
-      background: #6366f1;
-      bottom: -50px;
-      left: -50px;
-      animation: float 10s ease-in-out infinite reverse;
+    .deco-label-top {
+      position: fixed; top: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(226, 226, 230, 0.15);
     }
-    .bg-circle-3 {
-      width: 200px;
-      height: 200px;
-      background: #d97706;
-      top: 50%;
-      left: 50%;
-      animation: float 6s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(30px, -30px); }
+    .deco-label-bottom {
+      position: fixed; bottom: 1rem; right: 1.5rem;
+      font-family: monospace;
+      font-size: 0.55rem; letter-spacing: 0.05em;
+      color: rgba(226, 226, 230, 0.12);
     }
     .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(30, 41, 59, 0.8);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(248, 250, 252, 0.08);
-      border-radius: 20px;
-      padding: 2.5rem;
-      position: relative;
-      z-index: 1;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      width: 100%; max-width: 420px;
+      background: rgba(30, 32, 35, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(90, 65, 54, 0.15);
+      position: relative; z-index: 10;
+      animation: cardIn 0.4s ease;
     }
-    .login-header {
-      text-align: center;
-      margin-bottom: 2rem;
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .login-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      margin: 0 auto 1rem;
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+    .card-accent-top {
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b00, transparent);
     }
-    .login-header h1 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #f8fafc;
-      margin: 0;
+    .card-header {
+      padding: 2.5rem 2rem 1rem; text-align: center;
     }
-    .login-header p {
-      color: #64748b;
-      font-size: 0.9rem;
-      margin-top: 0.25rem;
+    .logo-container {
+      width: 56px; height: 56px; margin: 0 auto 1rem;
+      background: #ff6b00; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
     }
-    .form-group {
-      margin-bottom: 1.25rem;
+    .logo-icon {
+      font-size: 1.75rem; color: #572000;
+      font-variation-settings: 'FILL' 1;
     }
-    .form-group label {
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: #ff6b00; margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .card-subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.55rem; text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(226, 226, 230, 0.3);
+      margin-top: 0.35rem;
+    }
+    .card-form { padding: 1rem 2rem 1.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #94a3b8;
-      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: #ffb693; margin-bottom: 0.5rem;
     }
-    .input-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(248, 250, 252, 0.08);
-      border-radius: 12px;
-      padding: 0 1rem;
-      transition: all 0.2s ease;
+    .input-wrap {
+      display: flex; align-items: center;
+      background: #0c0e11;
+      border-bottom: 2px solid rgba(90, 65, 54, 0.3);
+      transition: border-color 0.2s;
     }
-    .input-wrapper:focus-within {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    .input-wrap:focus-within { border-color: #ff6b00; }
+    .input-icon {
+      padding: 0 0.75rem;
+      font-size: 1.1rem;
+      color: rgba(255, 182, 147, 0.4);
     }
-    .input-wrapper svg {
-      color: #64748b;
-      flex-shrink: 0;
-    }
-    .input-wrapper input {
-      flex: 1;
-      background: none;
-      border: none;
-      padding: 0.85rem 0;
-      color: #f8fafc;
-      font-size: 0.9rem;
+    .input-wrap input {
+      flex: 1; background: transparent; border: none;
+      padding: 0.85rem 0.5rem;
+      color: #e2e2e6; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em;
       outline: none;
-      font-family: inherit;
     }
-    .input-wrapper input::placeholder {
-      color: #475569;
+    .input-wrap input::placeholder { color: rgba(226, 226, 230, 0.2); }
+    .toggle-pass {
+      background: transparent; border: none; padding: 0 0.75rem;
+      color: rgba(226, 226, 230, 0.3); cursor: pointer;
     }
-    .toggle-password {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #64748b;
-      padding: 4px;
-      display: flex;
-      transition: color 0.2s;
+    .toggle-pass:hover { color: #ffb693; }
+    .toggle-pass .material-symbols-outlined { font-size: 1.1rem; }
+    .error-msg {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: rgba(147, 0, 10, 0.15);
+      border: 1px solid rgba(255, 180, 171, 0.2);
+      padding: 0.65rem 0.85rem; margin-bottom: 1rem;
+      font-size: 0.75rem; color: #ffb4ab;
     }
-    .toggle-password:hover {
-      color: #94a3b8;
+    .error-msg .material-symbols-outlined { font-size: 1rem; }
+    .btn-submit {
+      width: 100%; padding: 1rem;
+      background: #ff6b00; border: none;
+      color: #572000; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      display: flex; align-items: center;
+      justify-content: center; gap: 0.65rem;
+      position: relative; overflow: hidden;
+      transition: all 0.2s;
     }
-    .error-message {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.2);
-      border-radius: 10px;
-      color: #fca5a5;
-      font-size: 0.8rem;
-      margin-bottom: 1rem;
-      animation: shake 0.3s ease;
+    .btn-submit:hover { filter: brightness(1.1); }
+    .btn-submit:active { transform: scale(0.97); }
+    .btn-submit .material-symbols-outlined { font-size: 1.1rem; }
+    .btn-shine {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+    .btn-submit:hover .btn-shine { transform: translateX(100%); }
+    .card-footer {
+      padding: 1rem 2rem 2rem;
+      border-top: 1px solid rgba(90, 65, 54, 0.1);
     }
-    .login-btn {
-      width: 100%;
-      padding: 0.85rem;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-family: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
+    .cred-label {
+      font-size: 0.6rem; color: rgba(226, 226, 230, 0.3);
+      text-align: center; margin-bottom: 0.65rem;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      font-family: 'Space Grotesk', sans-serif;
     }
-    .login-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
+    .cred-row {
+      display: flex; align-items: center; gap: 0.65rem;
+      justify-content: center; margin-bottom: 0.35rem;
     }
-    .login-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
+    .cred-tag {
+      font-size: 0.5rem; font-weight: 700;
+      background: rgba(255, 107, 0, 0.12);
+      color: #ff6b00; padding: 0.15rem 0.4rem;
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.1em;
     }
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
+    .cred-tag.emp {
+      background: rgba(5, 158, 255, 0.1);
+      color: #9ccaff;
+      border-color: rgba(5, 158, 255, 0.2);
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .login-footer {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(248, 250, 252, 0.06);
-      text-align: center;
-    }
-    .login-footer p {
-      font-size: 0.75rem;
-      color: #64748b;
-      margin-bottom: 0.5rem;
-    }
-    .credentials {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .credentials span {
-      font-size: 0.7rem;
-      color: #475569;
-    }
-    .credentials strong {
-      color: #94a3b8;
+    .cred-value {
+      font-size: 0.65rem; color: rgba(226, 226, 230, 0.5);
+      font-family: monospace;
     }
   `]
 })
@@ -303,8 +265,7 @@ export class LoginComponent {
   correo = '';
   contrasena = '';
   error = signal('');
-  loading = signal(false);
-  showPassword = signal(false);
+  showPass = signal(false);
 
   constructor(
     private authService: AuthService,
@@ -312,23 +273,14 @@ export class LoginComponent {
     private router: Router
   ) {
     this.seedService.inicializar();
-    if (this.authService.isLoggedIn()) {
-      this.router.navigate(['/dashboard']);
-    }
   }
 
-  onLogin(): void {
-    this.error.set('');
-    this.loading.set(true);
-
-    setTimeout(() => {
-      const success = this.authService.login(this.correo, this.contrasena);
-      if (success) {
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.error.set('Credenciales incorrectas. Intente nuevamente.');
-      }
-      this.loading.set(false);
-    }, 600);
+  iniciarSesion(): void {
+    const ok = this.authService.login(this.correo, this.contrasena);
+    if (ok) {
+      this.router.navigate(['/dashboard']);
+    } else {
+      this.error.set('ACCESS DENIED — Credenciales incorrectas');
+    }
   }
 }
