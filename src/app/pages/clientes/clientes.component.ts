@@ -11,92 +11,104 @@ import { Cliente } from '../../models/cliente.model';
     <div class="page">
       <div class="page-header">
         <div>
-          <h1>Clientes</h1>
-          <p>Gestiona la base de clientes de la ferretería</p>
+          <span class="header-tag">REGISTRY // DATABASE</span>
+          <h1 class="page-title">Client Directory</h1>
+          <p class="page-desc">FERRETERÍA MOLINA CENTRALIZED DATABASE SEC-02</p>
         </div>
-        <button class="btn-primary" (click)="abrirModal()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nuevo Cliente
+        <button class="btn-cta" (click)="abrirModal()">
+          <span class="material-symbols-outlined">person_add</span>
+          REGISTER CLIENT
         </button>
       </div>
 
-      <div class="filters-bar">
-        <div class="search-box">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Buscar por nombre o DNI..." [(ngModel)]="busqueda" (input)="filtrar()" />
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card accent-primary">
+          <div class="stat-label">TOTAL REGISTRY</div>
+          <div class="stat-value">{{ clientes().length }}</div>
+          <span class="material-symbols-outlined stat-bg">groups</span>
+        </div>
+        <div class="stat-card accent-tertiary">
+          <div class="stat-label">ACTIVE ACCOUNTS</div>
+          <div class="stat-value">{{ clientes().length }}</div>
+          <span class="material-symbols-outlined stat-bg">verified</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="table-wrapper">
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <div class="filter-left">
+          <span class="filter-label">DATA GRID VIEW</span>
+          <button class="filter-tab active">ALL_ENTITIES</button>
+        </div>
+        <div class="search-wrap">
+          <span class="material-symbols-outlined">filter_list</span>
+          <input type="text" placeholder="SEARCH NAME OR DNI..." [(ngModel)]="busqueda" (input)="filtrar()" />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-panel">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>DNI</th>
-                <th>Dirección</th>
-                <th>Teléfono</th>
-                <th>Acciones</th>
+                <th>CLIENT PROFILE</th>
+                <th>REGISTRY ID (DNI)</th>
+                <th>LOCATION ADDRESS</th>
+                <th>COMM. LINE</th>
+                <th class="th-right">OPERATIONS</th>
               </tr>
             </thead>
             <tbody>
-              @for (c of clientesFiltrados(); track c.idCliente) {
-                <tr>
-                  <td><span class="id-badge">#{{ c.idCliente }}</span></td>
-                  <td class="text-white fw-500">{{ c.nombre }}</td>
-                  <td>{{ c.dni }}</td>
-                  <td>{{ c.direccion }}</td>
-                  <td>{{ c.telefono }}</td>
+              @for (c of clientesFiltrados(); track c.idCliente; let i = $index) {
+                <tr [class.alt]="i % 2 !== 0">
                   <td>
-                    <div class="action-btns">
-                      <button class="btn-icon btn-edit" (click)="editar(c)" title="Editar">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                      </button>
-                      <button class="btn-icon btn-delete" (click)="eliminar(c.idCliente)" title="Eliminar">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                      </button>
+                    <div class="client-cell">
+                      <div class="client-avatar" [class.active]="i < 3">{{ c.nombre.charAt(0) }}{{ c.nombre.split(' ')[1]?.charAt(0) || '' }}</div>
+                      <div>
+                        <div class="client-name">{{ c.nombre }}</div>
+                        <div class="client-cid">CID: {{ c.idCliente }}0-X</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono">{{ c.dni }}</td>
+                  <td class="text-dim">{{ c.direccion }}</td>
+                  <td class="text-dim">{{ c.telefono }}</td>
+                  <td class="td-right">
+                    <div class="row-actions">
+                      <button class="act-btn" (click)="editar(c)"><span class="material-symbols-outlined">edit</span></button>
+                      <button class="act-btn del" (click)="eliminar(c.idCliente)"><span class="material-symbols-outlined">delete_outline</span></button>
                     </div>
                   </td>
                 </tr>
               } @empty {
-                <tr><td colspan="6" class="empty-state">No se encontraron clientes</td></tr>
+                <tr><td colspan="5" class="empty-td">No se encontraron clientes</td></tr>
               }
             </tbody>
           </table>
+        </div>
+        <div class="table-footer">
+          <span class="table-count">Showing {{ clientesFiltrados().length }} of {{ clientes().length }} registry entries</span>
         </div>
       </div>
     </div>
 
     @if (modalAbierto()) {
       <div class="modal-overlay" (click)="cerrarModal()">
-        <div class="modal-content" (click)="$event.stopPropagation()">
-          <div class="modal-header">
-            <h2>{{ editandoFlag() ? 'Editar' : 'Nuevo' }} Cliente</h2>
-            <button class="btn-close" (click)="cerrarModal()">×</button>
-          </div>
-          <form (ngSubmit)="guardar()" class="modal-form">
-            <div class="form-group">
-              <label>Nombre Completo</label>
-              <input type="text" [(ngModel)]="form.nombre" name="nombre" required placeholder="Nombre y apellidos" />
+        <div class="modal-box" (click)="$event.stopPropagation()">
+          <div class="modal-accent"></div>
+          <div class="modal-head"><h2>{{ editandoFlag() ? 'EDITAR' : 'REGISTRAR' }} CLIENTE</h2><button class="modal-close" (click)="cerrarModal()">×</button></div>
+          <form (ngSubmit)="guardar()" class="modal-body">
+            <div class="fg"><label>NOMBRE COMPLETO</label><input type="text" [(ngModel)]="form.nombre" name="nombre" required /></div>
+            <div class="fg-row">
+              <div class="fg"><label>DNI</label><input type="text" [(ngModel)]="form.dni" name="dni" required maxlength="8" /></div>
+              <div class="fg"><label>TELÉFONO</label><input type="text" [(ngModel)]="form.telefono" name="telefono" required /></div>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>DNI</label>
-                <input type="text" [(ngModel)]="form.dni" name="dni" required placeholder="12345678" maxlength="8" />
-              </div>
-              <div class="form-group">
-                <label>Teléfono</label>
-                <input type="text" [(ngModel)]="form.telefono" name="telefono" required placeholder="987654321" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Dirección</label>
-              <input type="text" [(ngModel)]="form.direccion" name="direccion" required placeholder="Av. Principal 123, Lima" />
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn-secondary" (click)="cerrarModal()">Cancelar</button>
-              <button type="submit" class="btn-primary">{{ editandoFlag() ? 'Actualizar' : 'Registrar' }}</button>
+            <div class="fg"><label>DIRECCIÓN</label><input type="text" [(ngModel)]="form.direccion" name="direccion" required /></div>
+            <div class="modal-actions">
+              <button type="button" class="btn-ghost" (click)="cerrarModal()">CANCELAR</button>
+              <button type="submit" class="btn-cta"><span class="material-symbols-outlined">{{ editandoFlag() ? 'sync' : 'person_add' }}</span>{{ editandoFlag() ? 'ACTUALIZAR' : 'REGISTRAR' }}</button>
             </div>
           </form>
         </div>
@@ -105,48 +117,77 @@ import { Cliente } from '../../models/cliente.model';
   `,
   styles: [`
     .page { animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-    .page-header h1 { font-size: 1.75rem; font-weight: 800; color: #f8fafc; margin: 0; }
-    .page-header p { color: #64748b; margin-top: 0.25rem; font-size: 0.9rem; }
-    .btn-primary { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.25rem; border: none; border-radius: 12px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s ease; font-family: inherit; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); }
-    .btn-secondary { padding: 0.7rem 1.25rem; border: 1px solid rgba(248, 250, 252, 0.1); border-radius: 12px; background: transparent; color: #94a3b8; font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
-    .filters-bar { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
-    .search-box { display: flex; align-items: center; gap: 0.65rem; flex: 1; max-width: 400px; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(248, 250, 252, 0.08); border-radius: 12px; padding: 0 1rem; }
-    .search-box svg { color: #64748b; }
-    .search-box input { flex: 1; background: none; border: none; padding: 0.75rem 0; color: #f8fafc; font-size: 0.9rem; outline: none; font-family: inherit; }
-    .search-box input::placeholder { color: #475569; }
-    .card { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(248, 250, 252, 0.06); border-radius: 16px; overflow: hidden; }
-    .table-wrapper { overflow-x: auto; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+    .header-tag { font-family: 'Space Grotesk'; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: #ffb693; display: block; margin-bottom: 0.35rem; }
+    .page-title { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 800; color: #e2e2e6; margin: 0; text-transform: uppercase; }
+    .page-desc { font-size: 0.65rem; color: rgba(226,226,230,0.35); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.2rem; }
+    .btn-cta { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: #ff6b00; border: none; color: #572000; cursor: pointer; font-family: 'Space Grotesk'; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.2s; }
+    .btn-cta:hover { filter: brightness(1.1); }
+    .btn-cta .material-symbols-outlined { font-size: 1rem; }
+    .btn-ghost { padding: 0.75rem 1.5rem; background: transparent; border: 1px solid rgba(90,65,54,0.2); color: rgba(226,226,230,0.5); font-family: 'Space Grotesk'; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .stat-card { background: #282a2d; padding: 1.25rem 1.5rem; position: relative; overflow: hidden; }
+    .stat-card.accent-primary { border-left: 2px solid #ff6b00; }
+    .stat-card.accent-tertiary { border-left: 2px solid #059eff; }
+    .stat-label { font-family: 'Space Grotesk'; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(226,226,230,0.35); margin-bottom: 0.25rem; }
+    .stat-value { font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 800; color: #e2e2e6; }
+    .stat-bg { position: absolute; right: -0.5rem; bottom: -0.5rem; font-size: 5rem; color: rgba(226,226,230,0.03); transform: rotate(12deg); }
+
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; margin-bottom: 1rem; background: #1e2023; border: 1px solid rgba(90,65,54,0.1); }
+    .filter-left { display: flex; align-items: center; gap: 1.5rem; }
+    .filter-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(226,226,230,0.35); }
+    .filter-tab { padding: 0.35rem 0.65rem; background: #333538; border: 1px solid rgba(255,182,147,0.2); font-family: 'Space Grotesk'; font-size: 0.55rem; font-weight: 700; color: #ffb693; cursor: pointer; }
+    .search-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .search-wrap .material-symbols-outlined { font-size: 1rem; color: rgba(226,226,230,0.3); }
+    .search-wrap input { background: transparent; border: none; outline: none; font-family: 'Space Grotesk'; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #e2e2e6; width: 200px; }
+    .search-wrap input::placeholder { color: rgba(226,226,230,0.2); }
+
+    .table-panel { background: #0c0e11; border: 1px solid rgba(90,65,54,0.1); overflow: hidden; }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    thead th { text-align: left; padding: 1rem; color: #64748b; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid rgba(248, 250, 252, 0.06); }
-    tbody tr { transition: background 0.15s ease; }
-    tbody tr:hover { background: rgba(248, 250, 252, 0.02); }
-    tbody td { padding: 0.85rem 1rem; color: #cbd5e1; font-size: 0.85rem; border-bottom: 1px solid rgba(248, 250, 252, 0.03); }
-    .text-white { color: #f8fafc; }
-    .fw-500 { font-weight: 500; }
-    .id-badge { background: rgba(99, 102, 241, 0.15); color: #818cf8; padding: 0.15rem 0.5rem; border-radius: 6px; font-weight: 600; font-size: 0.8rem; }
-    .action-btns { display: flex; gap: 0.5rem; }
-    .btn-icon { width: 34px; height: 34px; border-radius: 8px; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
-    .btn-edit { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-    .btn-edit:hover { background: rgba(59, 130, 246, 0.2); }
-    .btn-delete { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-    .btn-delete:hover { background: rgba(239, 68, 68, 0.2); }
-    .empty-state { text-align: center; color: #64748b; padding: 2rem !important; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
-    .modal-content { background: #1e293b; border: 1px solid rgba(248, 250, 252, 0.08); border-radius: 20px; width: 100%; max-width: 480px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); animation: slideUp 0.3s ease; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid rgba(248, 250, 252, 0.06); }
-    .modal-header h2 { font-size: 1.15rem; font-weight: 700; color: #f8fafc; margin: 0; }
-    .btn-close { width: 32px; height: 32px; border-radius: 8px; border: none; background: rgba(248, 250, 252, 0.05); color: #94a3b8; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .modal-form { padding: 1.5rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #94a3b8; margin-bottom: 0.4rem; }
-    .form-group input { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(248, 250, 252, 0.08); border-radius: 10px; padding: 0.7rem 0.85rem; color: #f8fafc; font-size: 0.85rem; font-family: inherit; outline: none; box-sizing: border-box; }
-    .form-group input:focus { border-color: #f59e0b; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(248, 250, 252, 0.06); }
+    thead tr { background: #1a1c1f; }
+    thead th { padding: 0.85rem 1.25rem; text-align: left; font-family: 'Space Grotesk'; font-size: 0.55rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(226,226,230,0.35); border-bottom: 1px solid rgba(90,65,54,0.08); }
+    .th-right { text-align: right; }
+    tbody tr { transition: background 0.15s; cursor: pointer; border-bottom: 1px solid rgba(90,65,54,0.04); }
+    tbody tr:hover { background: #1e2023; }
+    tbody tr.alt { background: #111316; }
+    tbody td { padding: 0.85rem 1.25rem; font-size: 0.8rem; color: rgba(226,226,230,0.7); }
+
+    .client-cell { display: flex; align-items: center; gap: 0.75rem; }
+    .client-avatar { width: 40px; height: 40px; background: #282a2d; border: 1px solid rgba(90,65,54,0.2); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk'; font-size: 0.7rem; font-weight: 700; color: rgba(226,226,230,0.45); }
+    .client-avatar.active { color: #ffb693; position: relative; }
+    .client-avatar.active::after { content: ''; position: absolute; top: -3px; right: -3px; width: 6px; height: 6px; background: #ffb693; border-radius: 50%; }
+    .client-name { font-weight: 600; color: #e2e2e6; }
+    .client-cid { font-size: 0.55rem; color: rgba(226,226,230,0.3); letter-spacing: 0.15em; }
+    .mono { font-family: monospace; font-size: 0.75rem; }
+    .text-dim { color: rgba(226,226,230,0.45); }
+    .td-right { text-align: right; }
+    .row-actions { display: flex; justify-content: flex-end; gap: 0.35rem; opacity: 0.15; transition: opacity 0.2s; }
+    tr:hover .row-actions { opacity: 1; }
+    .act-btn { padding: 0.4rem; background: transparent; border: none; color: rgba(226,226,230,0.6); cursor: pointer; }
+    .act-btn:hover { color: #ffb693; }
+    .act-btn.del:hover { color: #ffb4ab; }
+    .act-btn .material-symbols-outlined { font-size: 1.1rem; }
+    .table-footer { padding: 0.85rem 1.25rem; background: #1e2023; border-top: 1px solid rgba(90,65,54,0.08); }
+    .table-count { font-size: 0.55rem; color: rgba(226,226,230,0.3); letter-spacing: 0.15em; text-transform: uppercase; }
+    .empty-td { text-align: center; color: rgba(226,226,230,0.3); padding: 2.5rem !important; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
+    .modal-box { background: #1e2023; border: 1px solid rgba(90,65,54,0.15); width: 100%; max-width: 500px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); animation: slideUp 0.25s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-accent { height: 3px; background: linear-gradient(90deg, #ff6b00, transparent); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(90,65,54,0.1); }
+    .modal-head h2 { font-family: 'Space Grotesk'; font-size: 1rem; font-weight: 800; color: #e2e2e6; margin: 0; }
+    .modal-close { width: 28px; height: 28px; background: rgba(226,226,230,0.05); border: none; color: rgba(226,226,230,0.5); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 1.5rem; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1rem; }
+    .fg label { display: block; font-family: 'Space Grotesk'; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(226,226,230,0.4); margin-bottom: 0.4rem; }
+    .fg input { width: 100%; background: #0c0e11; border: none; border-bottom: 2px solid rgba(90,65,54,0.3); padding: 0.75rem; color: #e2e2e6; font-family: 'Space Grotesk'; font-size: 0.8rem; outline: none; box-sizing: border-box; }
+    .fg input:focus { border-bottom-color: #ff6b00; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(90,65,54,0.1); }
   `]
 })
 export class ClientesComponent implements OnInit {
@@ -159,50 +200,12 @@ export class ClientesComponent implements OnInit {
   private editId = 0;
 
   constructor(private clienteService: ClienteService) {}
-
   ngOnInit(): void { this.cargar(); }
-
-  cargar(): void {
-    this.clientes.set(this.clienteService.listarClientes());
-    this.filtrar();
-  }
-
-  filtrar(): void {
-    const q = this.busqueda.toLowerCase();
-    this.clientesFiltrados.set(
-      this.clientes().filter(c => c.nombre.toLowerCase().includes(q) || c.dni.includes(q))
-    );
-  }
-
-  abrirModal(): void {
-    this.editandoFlag.set(false);
-    this.form = { nombre: '', dni: '', direccion: '', telefono: '' };
-    this.modalAbierto.set(true);
-  }
-
-  editar(c: Cliente): void {
-    this.editandoFlag.set(true);
-    this.editId = c.idCliente;
-    this.form = { nombre: c.nombre, dni: c.dni, direccion: c.direccion, telefono: c.telefono };
-    this.modalAbierto.set(true);
-  }
-
+  cargar(): void { this.clientes.set(this.clienteService.listarClientes()); this.filtrar(); }
+  filtrar(): void { const q = this.busqueda.toLowerCase(); this.clientesFiltrados.set(this.clientes().filter(c => c.nombre.toLowerCase().includes(q) || c.dni.includes(q))); }
+  abrirModal(): void { this.editandoFlag.set(false); this.form = { nombre: '', dni: '', direccion: '', telefono: '' }; this.modalAbierto.set(true); }
+  editar(c: Cliente): void { this.editandoFlag.set(true); this.editId = c.idCliente; this.form = { nombre: c.nombre, dni: c.dni, direccion: c.direccion, telefono: c.telefono }; this.modalAbierto.set(true); }
   cerrarModal(): void { this.modalAbierto.set(false); }
-
-  guardar(): void {
-    if (this.editandoFlag()) {
-      this.clienteService.actualizar({ ...this.form, idCliente: this.editId });
-    } else {
-      this.clienteService.registrarCliente(this.form);
-    }
-    this.cerrarModal();
-    this.cargar();
-  }
-
-  eliminar(id: number): void {
-    if (confirm('¿Está seguro de eliminar este cliente?')) {
-      this.clienteService.eliminar(id);
-      this.cargar();
-    }
-  }
+  guardar(): void { if (this.editandoFlag()) { this.clienteService.actualizar({ ...this.form, idCliente: this.editId }); } else { this.clienteService.registrarCliente(this.form); } this.cerrarModal(); this.cargar(); }
+  eliminar(id: number): void { if (confirm('¿Eliminar este cliente?')) { this.clienteService.eliminar(id); this.cargar(); } }
 }

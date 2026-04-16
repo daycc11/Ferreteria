@@ -8,216 +8,159 @@ import { AuthService } from '../../../services/auth.service';
   imports: [RouterLink, RouterLinkActive],
   template: `
     <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-          </svg>
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">precision_manufacturing</span>
         </div>
-        <div class="logo-text">
-          <h1>Ferretería</h1>
-          <span>Molina</span>
+        <div>
+          <h2 class="brand-title">SEC-01 // INV</h2>
+          <p class="brand-subtitle">Precision Control</p>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <span class="nav-section-title">PRINCIPAL</span>
-        <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          <span>Dashboard</span>
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="nav-text">Dashboard</span>
         </a>
-
-        <span class="nav-section-title">GESTIÓN</span>
-        <a routerLink="/productos" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <span>Productos</span>
+        <a routerLink="/productos" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span class="nav-text">Productos</span>
         </a>
-        <a routerLink="/proveedores" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          <span>Proveedores</span>
+        <a routerLink="/proveedores" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">local_shipping</span>
+          <span class="nav-text">Proveedores</span>
         </a>
-        <a routerLink="/clientes" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Clientes</span>
+        <a routerLink="/clientes" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">groups</span>
+          <span class="nav-text">Clientes</span>
         </a>
-
-        <span class="nav-section-title">VENTAS</span>
-        <a routerLink="/ventas" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span>Punto de Venta</span>
+        <a routerLink="/ventas" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">point_of_sale</span>
+          <span class="nav-text">Ventas</span>
         </a>
-        <a routerLink="/devoluciones" routerLinkActive="active" class="nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-          <span>Devoluciones</span>
+        <a routerLink="/devoluciones" routerLinkActive="active" class="nav-link">
+          <span class="material-symbols-outlined">assignment_return</span>
+          <span class="nav-text">Devoluciones</span>
         </a>
-
         @if (authService.isAdmin()) {
-          <span class="nav-section-title">ADMIN</span>
-          <a routerLink="/usuarios" routerLinkActive="active" class="nav-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Usuarios</span>
+          <a routerLink="/usuarios" routerLinkActive="active" class="nav-link">
+            <span class="material-symbols-outlined">shield_person</span>
+            <span class="nav-text">Usuarios</span>
           </a>
         }
       </nav>
 
       <div class="sidebar-footer">
-        <div class="user-info">
-          <div class="user-avatar">
-            {{ authService.user()?.nombre?.charAt(0) || 'U' }}
-          </div>
-          <div class="user-details">
-            <span class="user-name">{{ authService.user()?.nombre }}</span>
-            <span class="user-role">{{ authService.user()?.rol === 'admin' ? 'Administrador' : 'Empleado' }}</span>
-          </div>
-        </div>
-        <button class="logout-btn" (click)="onLogout()" title="Cerrar sesión">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <a href="#" class="footer-link">
+          <span class="material-symbols-outlined">terminal</span>
+          <span>System Logs</span>
+        </a>
+        <a href="#" class="footer-link">
+          <span class="material-symbols-outlined">contact_support</span>
+          <span>Support</span>
+        </a>
+        <button class="btn-logout" (click)="onLogout()">
+          <span class="material-symbols-outlined">logout</span>
+          CERRAR SESIÓN
         </button>
       </div>
     </aside>
   `,
   styles: [`
     .sidebar {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 280px;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border-right: 1px solid rgba(248, 250, 252, 0.08);
-      display: flex;
-      flex-direction: column;
-      z-index: 50;
-      overflow-y: auto;
+      position: fixed; left: 0; top: 0; bottom: 0;
+      width: 256px; z-index: 45;
+      background: #0c0e11;
+      border-right: 1px solid rgba(90, 65, 54, 0.15);
+      display: flex; flex-direction: column;
+      padding-top: 5.5rem; padding-bottom: 1.5rem;
     }
-    .sidebar-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1.5rem 1.25rem;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.06);
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0 1.5rem; margin-bottom: 2rem;
     }
-    .logo-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      flex-shrink: 0;
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: #ff6b00;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
     }
-    .logo-text h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin: 0;
-      line-height: 1.2;
+    .brand-icon .material-symbols-outlined {
+      color: #572000; font-size: 1.25rem;
+      font-variation-settings: 'FILL' 1;
     }
-    .logo-text span {
-      font-size: 0.85rem;
-      color: #f59e0b;
-      font-weight: 600;
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem; font-weight: 900;
+      color: #ff6b00; line-height: 1; margin: 0;
+    }
+    .brand-subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.55rem; text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(226, 226, 230, 0.35); margin: 3px 0 0;
     }
     .sidebar-nav {
-      flex: 1;
-      padding: 1rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      flex: 1; display: flex; flex-direction: column;
+      gap: 1px; padding: 0 0.75rem;
     }
-    .nav-section-title {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #64748b;
-      letter-spacing: 0.1em;
-      padding: 1rem 0.75rem 0.5rem;
-      text-transform: uppercase;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 0.75rem;
-      border-radius: 10px;
-      color: #94a3b8;
+    .nav-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem;
+      color: rgba(226, 226, 230, 0.45);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.15em; font-weight: 500;
       transition: all 0.2s ease;
-      position: relative;
     }
-    .nav-item:hover {
-      background: rgba(248, 250, 252, 0.05);
-      color: #e2e8f0;
+    .nav-link:hover {
+      background: #1a1c1f; color: #ffb693;
+      transform: translateX(4px);
     }
-    .nav-item.active {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.08));
-      color: #f59e0b;
-      box-shadow: inset 3px 0 0 #f59e0b;
+    .nav-link .material-symbols-outlined {
+      font-size: 1.15rem;
     }
-    .nav-item.active svg {
-      color: #f59e0b;
+    .nav-link.active {
+      background: #1a1c1f; color: #ff6b00;
+      border-left: 4px solid #ff6b00;
+      font-weight: 700;
     }
     .sidebar-footer {
-      padding: 1rem 1.25rem;
-      border-top: 1px solid rgba(248, 250, 252, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 1rem 0.75rem 0;
+      border-top: 1px solid rgba(90, 65, 54, 0.1);
+      display: flex; flex-direction: column; gap: 0.25rem;
     }
-    .user-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
+    .footer-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.5rem 0.75rem;
+      color: rgba(226, 226, 230, 0.25);
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.55rem; text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transition: color 0.2s;
     }
-    .user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.85rem;
+    .footer-link .material-symbols-outlined { font-size: 0.9rem; }
+    .footer-link:hover { color: #e2e2e6; }
+    .btn-logout {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.15);
+      color: #ffb693; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      transition: all 0.2s;
     }
-    .user-details {
-      display: flex;
-      flex-direction: column;
+    .btn-logout:hover {
+      background: rgba(255, 107, 0, 0.15);
+      border-color: rgba(255, 107, 0, 0.3);
     }
-    .user-name {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 130px;
-    }
-    .user-role {
-      font-size: 0.7rem;
-      color: #64748b;
-    }
-    .logout-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: none;
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
-    .logout-btn:hover {
-      background: rgba(239, 68, 68, 0.2);
-      transform: scale(1.05);
-    }
+    .btn-logout .material-symbols-outlined { font-size: 0.9rem; }
   `]
 })
 export class SidebarComponent {
