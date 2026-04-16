@@ -1,0 +1,98 @@
+@startuml
+package "org-ferreteria-uml" {
+
+  skinparam actorStyle awesome
+  left to right direction
+
+  actor "Cliente" as cliente
+  actor "Empleado" as empleado
+  actor "Administrador" as admin
+  :Proveedor:/ as proveedor
+
+  ' -------------------------------
+  rectangle "Gestión de Productos" {
+    usecase "Ver\nProductos" as uc_verProductos
+    usecase "Buscar\nProducto" as uc_buscarProducto
+    usecase "Consultar\nProducto" as uc_consultarProducto
+    usecase "Agregar\nProducto" as uc_agregarProducto
+    usecase "Editar\nProducto" as uc_editarProducto
+    usecase "Eliminar\nProducto" as uc_eliminarProducto
+    usecase "Categorizar\nProductos" as uc_categorizar
+  }
+
+  rectangle "Gestión de Ventas" {
+    usecase "Registrar\nVenta" as uc_registrarVenta
+    usecase "Emitir\nBoleta" as uc_emitirBoleta
+    usecase "Emitir\nFactura" as uc_emitirFactura
+    usecase "Registrar\nDevolución" as uc_devolucion
+    usecase "Ver Historial\nde Ventas" as uc_historialVentas
+    usecase "Generar Reporte\nDiario" as uc_reporteDiario
+  }
+
+  rectangle "Gestión de Inventario" {
+    usecase "Consultar\nStock" as uc_stock
+    usecase "Actualizar\nStock" as uc_actualizarStock
+    usecase "Alerta de\nStock Bajo" as uc_alertaStock
+    usecase "Entrada de\nMercadería" as uc_entradaMercaderia
+  }
+
+  rectangle "Gestión de Clientes" {
+    usecase "Registrar\nCliente" as uc_registrarCliente
+    usecase "Editar\nCliente" as uc_editarCliente
+    usecase "Historial de\nCompras" as uc_historialCliente
+    usecase "Aplicar\nDescuentos" as uc_aplicarDescuentos
+  }
+
+  rectangle "Gestión de Usuarios" {
+    usecase "Crear\nUsuario" as uc_crearUsuario
+    usecase "Modificar\nRoles" as uc_modificarRoles
+    usecase "Eliminar\nUsuario" as uc_eliminarUsuario
+  }
+
+  rectangle "Gestión de Proveedores" {
+    usecase "Registrar\nProveedor" as uc_registrarProveedor
+  }
+
+  ' -------------------------------
+  ' Relaciones: Cliente
+  cliente --> uc_verProductos : <b>[001] Ver Productos
+  cliente --> uc_buscarProducto : <b>[002] Buscar Producto
+  cliente --> uc_consultarProducto : <b>[003] Consultar Producto
+
+  ' Relaciones: Empleado
+  empleado --> uc_buscarProducto : <b>[004] Buscar Producto
+  empleado --> uc_consultarProducto : <b>[015] Consultar Producto
+  empleado --> uc_registrarVenta : <b>[116] Registrar Venta
+  empleado --> uc_emitirBoleta : <b>[117] Emitir Boleta
+  empleado --> uc_registrarCliente : <b>[118] Registrar Cliente
+  empleado --> uc_historialCliente : <b>[119] Historial Cliente
+  empleado --> uc_devolucion : <b>[110] Registrar Devolución
+
+  ' Relaciones: Administrador
+  admin --> uc_agregarProducto : <b>[1111] Agregar Producto
+  admin --> uc_editarProducto : <b>[1112] Editar Producto
+  admin --> uc_eliminarProducto : <b>[0113] Eliminar Producto
+  admin --> uc_categorizar : <b>[0014] Categorizar Productos
+  admin --> uc_stock : <b>[0015] Consultar Stock
+  admin --> uc_actualizarStock : <b>[1116] Actualizar Stock
+  admin --> uc_historialVentas : <b>[1117] Historial Ventas
+  admin --> uc_crearUsuario : <b>[1118] Crear Usuario
+  admin --> uc_modificarRoles : <b>[1019] Modificar Roles
+  admin --> uc_eliminarUsuario : <b>[0120] Eliminar Usuario
+  admin --> uc_emitirFactura : <b>[1121] Emitir Factura
+  admin --> uc_reporteDiario : <b>[1122] Generar Reporte Diario
+  admin --> uc_aplicarDescuentos : <b>[0023] Aplicar Descuentos
+  admin --> uc_devolucion : <b>[1124] Registrar Devolución
+  admin --> uc_registrarProveedor : <b>[1125] Registrar Proveedor
+
+  ' Relaciones: Proveedor
+  proveedor --> uc_entradaMercaderia : <b>[1126] Entrada Mercadería
+
+  ' Relaciones include/extend
+  uc_registrarVenta ..> uc_emitirBoleta : (1.1) <<include>>
+  uc_emitirFactura ..> uc_registrarVenta : (1.2) <<extend>>
+  uc_actualizarStock ..> uc_alertaStock : (2.3) <<include>>
+  uc_entradaMercaderia ..> uc_actualizarStock : (1.4) <<include>>
+
+}
+@enduml

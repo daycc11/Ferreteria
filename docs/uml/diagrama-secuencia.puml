@@ -1,0 +1,44 @@
+@startuml
+skinparam actorStyle awesome
+
+
+actor Cliente as cliente
+actor Empleado as empleado
+control "Pantalla de Ventas" as ventas
+participant "Venta" as venta
+participant "DetalleVenta" as detalle
+participant "Producto" as producto
+database "InventarioDB" as db
+participant "Devolución" as devolucion
+
+
+cliente -> empleado : <b>[000] Solicita productos
+empleado -> ventas : <b>[001] Iniciar venta
+
+group Buscar producto
+  ventas -> producto : <b>[002] Solicitar búsqueda
+  producto -> db : <b>[003] Consultar inventario
+  db --> producto : <b>[004] Resultado: ¿Disponible?
+
+  group Si disponible
+    producto --> ventas : <b>[005] Producto disponible
+  end
+
+  group Si no disponible
+    producto --> ventas : <b>[006] Producto no encontrado
+  end
+end
+
+ventas -> detalle : <b>[007] Agregar producto a detalle()
+ventas -> venta : <b>[008] Confirmar venta
+ventas -> db : <b>[009] Actualizar stock()
+
+
+
+group Devolución (nuevo proceso)
+  cliente -> empleado : <b>[010] Solicita devolución
+  empleado -> devolucion : <b>[011] Registrar devolución()
+  devolucion -> db : <b>[012] Restablecer stock()
+end
+
+@enduml

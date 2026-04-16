@@ -1,0 +1,43 @@
+@startuml
+skinparam state {
+  BackgroundColor #ffffff
+  BorderColor Black
+  FontSize 14
+}
+
+[*] --> EsperandoCliente : Inicia sistema
+
+EsperandoCliente --> SeleccionandoProducto : Cliente solicita productos
+SeleccionandoProducto --> VerificandoStock : Producto seleccionado
+VerificandoStock --> AgregandoAVenta : Stock disponible
+AgregandoAVenta --> ConfirmandoPago : Cliente confirma compra
+
+state Pago {
+  [*] --> ProcesandoPago
+  ProcesandoPago --> PagoAprobado : Aprobado
+  ProcesandoPago --> PagoRechazado : Denegado
+}
+ConfirmandoPago --> Pago
+
+PagoAprobado --> RegistrandoVenta
+RegistrandoVenta --> ActualizandoStock
+ActualizandoStock --> GenerandoComprobante
+GenerandoComprobante --> Finalizado
+
+PagoRechazado --> Cancelado
+Cancelado --> EsperandoCliente
+
+' ---- Flujo de devolución separado ----
+
+Finalizado --> EvaluandoDevolucion : Cliente solicita devolución
+EvaluandoDevolucion --> ValidandoMotivo
+ValidandoMotivo --> Aceptada : Motivo válido
+ValidandoMotivo --> Rechazada : No válido
+
+Aceptada --> ReponiendoStock
+ReponiendoStock --> RegistrandoDevolucion
+RegistrandoDevolucion --> Finalizado
+
+Rechazada --> Finalizado
+
+@enduml

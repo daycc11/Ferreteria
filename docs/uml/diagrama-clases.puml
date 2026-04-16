@@ -1,0 +1,104 @@
+@startuml
+
+skinparam class {
+  BackgroundColor White
+  ArrowColor Black
+  BorderColor Black
+  FontSize 12
+}
+
+' Clases principales
+class Cliente {
+  - idCliente: Long
+  - nombre: String
+  - dni: String
+  - direccion: String
+  - telefono: String
+}
+
+class Producto {
+  - idProducto: Long
+  - nombre: String
+  - precio: double
+  - stock: int
+  - categoria: String
+}
+
+class Proveedor {
+  - idProveedor: Long
+  - razonSocial: String
+  - ruc: String
+  - telefono: String
+}
+
+class Venta {
+  - idVenta: Long
+  - fecha: Date
+  - total: double
+}
+
+class DetalleVenta {
+  - cantidad: int
+  - subtotal: double
+}
+
+class Devolucion {
+  - idDevolucion: Long
+  - fecha: Date
+  - motivo: String
+}
+
+class Administrador {
+  - idAdmin: Long
+  - usuario: String
+  - contraseña: String
+}
+
+class Empleado {
+  - idEmpleado: Long
+  - nombre: String
+  - correo: String
+}
+
+' Interfaces
+interface ClienteUseCase {
+  + registrarCliente()
+  + listarCliente()
+}
+
+interface ProductoUseCase {
+  + listarProductos()
+  + actualizarStock()
+}
+
+interface VentaUseCase {
+  + registrarVenta()
+  + listarVentas()
+}
+
+interface DevolucionUseCase {
+  + registrarDevolucion()
+  + listarDevoluciones()
+}
+
+interface UsuarioUseCase {
+  + login()
+  + gestionarUsuario()
+}
+
+' Relaciones entre clases
+Cliente "1" <.. "n" Venta : realiza
+Venta "1" .. "n" DetalleVenta : contiene
+DetalleVenta "*" .. "1" Producto : refiere
+Venta "1" .. "0..1" Devolucion : puede tener devolución
+Producto "*" . "1" Proveedor : es provisto por
+
+' Implementación de interfaces
+Cliente --|> ClienteUseCase : Implementa
+Producto --|> ProductoUseCase : Implementa
+Venta --|> VentaUseCase : Implementa
+Devolucion --|> DevolucionUseCase : Implementa
+Administrador --|> UsuarioUseCase : Implementa
+Empleado --|> UsuarioUseCase : Implementa
+
+@enduml

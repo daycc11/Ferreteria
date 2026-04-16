@@ -1,0 +1,45 @@
+@startuml
+
+|Cliente|
+start
+:Buscar producto;
+:Consultar precio y stock;
+
+|Empleado|
+:Verificar disponibilidad;
+:Registrar venta;
+
+|Cliente|
+:Realizar pago;
+
+|Sistema|
+if (¿Pago aprobado?) then (Sí)
+  :Actualizar inventario;
+  :Generar boleta o factura;
+  |Cliente|
+  :Recibir comprobante;
+  |Sistema|
+  :Registrar transacción;
+  stop
+else (No)
+  :Cancelar operación;
+  stop
+endif
+
+
+|Cliente|
+start
+:Solicitar devolución;
+
+|Empleado|
+:Buscar venta relacionada;
+:Registrar devolución;
+:Indicar motivo;
+
+|Sistema|
+:Validar devolución;
+:Restaurar stock;
+:Registrar historial de devolución;
+
+stop
+@enduml
